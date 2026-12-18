@@ -1,0 +1,53 @@
+# Sunday Dinner Media — database-free MVP
+
+Next.js App Router, React and Tailwind CSS. The original Sunday Dinner Media brand design and concept photography are maintained. All nine pages are pre-rendered to static assets; there is no server-side API, Supabase connection, payment integration, account system or database. The historical database schema is kept in `supabase/schema.sql` for future work only.
+
+## Local development
+Use Node.js 22+ and npm.
+```sh
+npm ci
+cp .env.example .env.local
+npm run dev
+```
+Guest and partnership forms prepare a structured inquiry. Visitors can open their mail client or copy the message and send manually to the approved public address. No emails are sent by this application; no information is stored by the website. Use sample information for testing and do not send test emails unnecessarily.
+
+## Production
+Production public contact settings are tracked in `.env.production` (no secrets). Avoid overriding them with `.env.local` or deployment build variables unless intended. Run:
+```sh
+npm run check
+npm run build
+npx wrangler deploy --dry-run
+```
+The build emits `out/`, including page HTML, SEO metadata, robots.txt, sitemap.xml and all images/scripts. A preview build can use `SITE_PUBLIC=false`. 
+
+## Private GitHub repository
+Create an empty private repository named `sunday-dinner-media` under your own account, then from this project directory:
+```sh
+git init
+git add .
+git commit -m "Initial Sunday Dinner Media MVP"
+git branch -M main
+git remote add origin YOUR_PRIVATE_REPOSITORY_URL
+git push -u origin main
+```
+Never commit credentials, Node modules, build output, or personal data.
+
+## Cloudflare Workers — free static assets
+The checked-in `wrangler.jsonc` deploys only static assets from `out/`. No worker script or runtime database resources are configured. Static asset requests are free and unlimited per Cloudflare's static-assets billing documentation. Confirm that the selected Cloudflare account is on Workers Free before deploying and do not upgrade, purchase domains, or enable paid services.
+
+Recommended GitHub-connected deployment:
+1. In your Cloudflare dashboard select Workers & Pages > Create application > GitHub, authorize access to the private repository `sunday-dinner-media` only, and select it.
+2. Name the Worker `sunday-dinner-media`; root: repository root; build command: `npm run build`; deploy command: `npm run deploy` (validates contact configuration, builds, and deploys). Branch: main.
+3. Review the dashboard cost information before proceeding. Do not add paid services.
+4. Verify the generated workers.dev URL. In Worker Settings > Domains & Routes, add your owned custom domain `sundaydinnerworldwide.com`. Inspect potential conflicts; do not overwrite unrelated DNS records. Add www only if desired. Wait for HTTPS certificate and verify the homepage, /join/, /partner/, /sponsorships/, /podcast/, /about/, robots.txt and sitemap.xml.
+5. Test email draft composition without actually sending. Confirm the address receives real inquiries before announcing the site.
+
+Alternative local CLI deployment after authenticating Wrangler securely and confirming the Free plan:
+```sh
+npx wrangler login
+npm run deploy
+```
+Attach the custom domain in the dashboard. Never commit API tokens or share credentials in chat.
+
+## Future Supabase
+The prior full-stack implementation and schema are preserved separately in the original source archive. To restore database-backed inquiries, reintroduce the server API and OpenNext Workers runtime, verify costs, configure secrets and RLS, and test real persistence. No migration is required for this MVP.
