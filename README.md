@@ -1,6 +1,12 @@
 # Sunday Dinner Media — database-free MVP
 
-Next.js App Router, React and Tailwind CSS. The original Sunday Dinner Media brand design and concept photography are maintained. All nine pages are pre-rendered to static assets; there is no server-side API, Supabase connection, payment integration, account system or database. The historical database schema is kept in `supabase/schema.sql` for future work only.
+Next.js App Router, React and Tailwind CSS. The original Sunday Dinner Media brand design and concept photography are maintained. Pages are pre-rendered to static assets; there is no server-side API, Supabase connection, payment integration, account system or database. The historical database schema is kept in `supabase/schema.sql` for future work only.
+
+## What is public
+Only the home page and the privacy page are reachable. The other pages (`/experience`, `/organizations`, `/sponsorships`, `/podcast`, `/about`, `/partner`) are still built but `public/_redirects` sends them to the home page. To bring one back, remove its two lines from `_redirects` and add it to `app/sitemap.ts`.
+
+## Membership applications
+Every "Apply for Membership" button links to `APPLY_HREF` in `lib/site.ts`: the application form in Sunday Dinner OS at app.sundaydinnerworldwide.com/apply. `/join` redirects there as well. Applications are stored and reviewed in that app (separate repository); this website stores nothing.
 
 ## Local development
 Use Node.js 22+ and npm.
@@ -9,7 +15,7 @@ npm ci
 cp .env.example .env.local
 npm run dev
 ```
-Guest and partnership forms prepare a structured inquiry. Visitors can open their mail client or copy the message and send manually to the approved public address. No emails are sent by this application; no information is stored by the website. Use sample information for testing and do not send test emails unnecessarily.
+The hidden pages' guest and partnership forms prepare an email draft only; nothing is sent or stored by this website.
 
 ## Production
 Production public contact settings are tracked in `.env.production` (no secrets). Avoid overriding them with `.env.local` or deployment build variables unless intended. Run:
@@ -35,11 +41,13 @@ Never commit credentials, Node modules, build output, or personal data.
 ## Cloudflare Workers — free static assets
 The checked-in `wrangler.jsonc` deploys only static assets from `out/`. No worker script or runtime database resources are configured. Static asset requests are free and unlimited per Cloudflare's static-assets billing documentation. Confirm that the selected Cloudflare account is on Workers Free before deploying and do not upgrade, purchase domains, or enable paid services.
 
-Recommended GitHub-connected deployment:
+Current setup: Workers Builds is connected to this repository and deploys every push to `main` automatically, so changes go to a branch first and are merged only when approved. If a build fails with no code error, pushing an empty commit has fixed it so far.
+
+Original GitHub-connected setup steps (already done):
 1. In your Cloudflare dashboard select Workers & Pages > Create application > GitHub, authorize access to the private repository `sunday-dinner-media` only, and select it.
 2. Name the Worker `sunday-dinner-media`; root: repository root; build command: `npm run build`; deploy command: `npm run deploy` (validates contact configuration, builds, and deploys). Branch: main.
 3. Review the dashboard cost information before proceeding. Do not add paid services.
-4. Verify the generated workers.dev URL. In Worker Settings > Domains & Routes, add your owned custom domain `sundaydinnerworldwide.com`. Inspect potential conflicts; do not overwrite unrelated DNS records. Add www only if desired. Wait for HTTPS certificate and verify the homepage, /join/, /partner/, /sponsorships/, /podcast/, /about/, robots.txt and sitemap.xml.
+4. Verify the generated workers.dev URL. In Worker Settings > Domains & Routes, add your owned custom domain `sundaydinnerworldwide.com`. Inspect potential conflicts; do not overwrite unrelated DNS records. Add www only if desired. Wait for HTTPS certificate and verify the homepage, the privacy page, that /join/ redirects to the application form, robots.txt and sitemap.xml.
 5. Test email draft composition without actually sending. Confirm the address receives real inquiries before announcing the site.
 
 Alternative local CLI deployment after authenticating Wrangler securely and confirming the Free plan:
