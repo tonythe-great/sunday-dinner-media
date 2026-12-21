@@ -1,5 +1,4 @@
 import type {Metadata} from "next";
-import Link from "next/link";
 import {Button} from "@/components/Sections";
 import {APPLY_HREF,APPLY_LABEL,APPLY_NOTE} from "@/lib/site";
 
@@ -113,7 +112,6 @@ export default function Home(){return <>
   <h2 id="originals-title">Behind Every Title Is a Story.</h2>
   <p>We highlight the people building businesses, leading organizations, shaping culture, and making an impact in their communities.</p>
   <p className="lp-kicker">Because who you are is more interesting than what you do.</p>
-  <Link href="/podcast" className="text-link">Discover Originals</Link>
  </div>
 </section>
 
@@ -124,7 +122,6 @@ export default function Home(){return <>
   <h2 id="partners-title">Become Part of the Culture.</h2>
   <p>We partner with brands, organizations, and personalities to create experiences and tell stories that connect with entrepreneurs and corporate professionals.</p>
   <p>Through branded experiences, original content, and creative collaborations, we help our partners build meaningful relationships with an ambitious audience.</p>
-  <Button href="/partner" variant="outline">Become a Partner</Button>
  </div>
 </section>
 

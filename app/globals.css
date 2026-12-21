@@ -218,3 +218,10 @@ legend{font-weight:700;margin-bottom:12px}
  .lp-step-num{font-size:2rem}
  .lp-final .text-center{text-align:left}.lp-final p:not(.signoff):not(.lp-note){margin-inline:0}.lp-final .lp-center{justify-content:stretch}.lp-final .lp-center .lp-apply{width:100%}
 }
+/* Home + apply only: simplified header and footer */
+.header-apply{flex:none}
+.footer-simple{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.footer-simple .footer-tagline{font-family:var(--serif);font-size:1.25rem;color:#eee4ce}
+.footer-simple nav{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:.92rem}
+.footer-simple nav a:hover{text-decoration:underline}
+@media(max-width:760px){.header-apply{min-height:44px;padding:10px 14px;font-size:.8rem}}

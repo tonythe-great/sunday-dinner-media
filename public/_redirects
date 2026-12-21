@@ -1,0 +1,14 @@
+# Public site is limited to the home page, /join and /privacy.
+# These pages still exist in the code but are not public. Remove a pair of lines to make a page public again.
+/experience / 302
+/experience/* / 302
+/organizations / 302
+/organizations/* / 302
+/sponsorships / 302
+/sponsorships/* / 302
+/podcast / 302
+/podcast/* / 302
+/about / 302
+/about/* / 302
+/partner / 302
+/partner/* / 302
