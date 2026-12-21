@@ -12,3 +12,6 @@
 /about/* / 302
 /partner / 302
 /partner/* / 302
+# Membership applications are handled by the Sunday Dinner app.
+/join https://app.sundaydinnerworldwide.com/apply 302
+/join/* https://app.sundaydinnerworldwide.com/apply 302
