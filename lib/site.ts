@@ -3,3 +3,6 @@
 export const APPLY_HREF = "https://app.sundaydinnerworldwide.com/apply";
 export const APPLY_LABEL = "Apply for Membership";
 export const APPLY_NOTE = "Membership is by application and approval.";
+
+export const INSTAGRAM_URL = "https://www.instagram.com/sundaydinnermedia/";
+export const INSTAGRAM_HANDLE = "@sundaydinnermedia";
