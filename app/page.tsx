@@ -19,13 +19,14 @@ const offers=[
  {name:"The Lifestyle",status:"Coming soon",text:"Limited-edition collections and creative collaborations inspired by our community."}
 ];
 
-// Brand content cards. To use a photo, add image:"/images/<file>.webp" and alt text to a card;
-// until then it shows a brand-colour frame. Use real Sunday Dinner photography only.
+// Brand content cards. The images are crops of the site's concept photography (labelled under the
+// cards); replace them with real Sunday Dinner photos when available. Without an image, a card
+// shows a brand-colour frame.
 const content:{name:string;text:string;tone:string;image?:string;alt?:string}[]=[
- {name:"Professional Headshots",tone:"forest",text:"Elevated photography for LinkedIn, websites and personal branding."},
- {name:"30-Second Reels",tone:"burgundy",text:"Short-form videos showcasing your expertise, business and story."},
- {name:"Lifestyle Photography",tone:"sand",text:"Authentic, elevated content for your personal and professional brand."},
- {name:"Founder & Professional Spotlights",tone:"ink",text:"Opportunities to share your story and showcase your work across Sunday Dinner's media channels."}
+ {name:"Professional Headshots",tone:"forest",image:"/images/card-headshots.webp",alt:"Concept photograph of a smiling guest in a green blouse at a candlelit dinner",text:"Elevated photography for LinkedIn, websites and personal branding."},
+ {name:"30-Second Reels",tone:"burgundy",image:"/images/card-reels.webp",alt:"Concept photograph of a guest in a dark blazer laughing at a dinner table",text:"Short-form videos showcasing your expertise, business and story."},
+ {name:"Lifestyle Photography",tone:"sand",image:"/images/card-lifestyle.webp",alt:"Concept photograph of guests talking over dinner in a warmly lit dining room",text:"Authentic, elevated content for your personal and professional brand."},
+ {name:"Founder & Professional Spotlights",tone:"ink",image:"/images/card-spotlights.webp",alt:"Concept photograph of two leather armchairs and microphones set up for a conversation",text:"Opportunities to share your story and showcase your work across Sunday Dinner's media channels."}
 ];
 
 const pillars=[
@@ -105,7 +106,7 @@ export default function Home(){return <>
    <h3>{c.name}</h3>
    <p>{c.text}</p>
   </li>)}</ul>
-  <p className="lp-content-note">Content offerings vary by experience.</p>
+  <p className="lp-content-note">Concept photography. Content offerings vary by experience.</p>
   <div className="lp-content-close">
    <p className="lp-kicker">Meaningful connections. Valuable conversations. Content worth sharing.</p>
    <Apply label="Apply for Access" note="Application and approval required."/>
