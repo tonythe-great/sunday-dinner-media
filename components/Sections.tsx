@@ -12,4 +12,4 @@ export const faqs=[
  ["Can my company sponsor an experience?","Yes. We offer sponsorship opportunities across our dining experiences, podcast, and digital content."],
  ["Where are Sunday Dinner experiences held?","We are based in Columbia, South Carolina, with plans for future experiences across the state."],
  ["How can I become a venue partner?","We welcome property owners, real estate professionals, hospitality businesses, and unique venues interested in hosting an experience."]];
-export function FAQ(){return <section className="section faq shell" id="faq"><div><p className="eyebrow">Before you pull up a chair</p><h2>A few things to know.</h2></div><div>{faqs.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>}
+export function FAQ({items=faqs}:{items?:string[][]}){return <section className="section faq shell" id="faq"><div><p className="eyebrow">Before you pull up a chair</p><h2>A few things to know.</h2></div><div>{items.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>}
