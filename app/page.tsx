@@ -8,8 +8,8 @@ export const metadata:Metadata={
  alternates:{canonical:"/"}
 };
 
-function Apply({variant="primary"}:{variant?:string}){
- return <div className="lp-apply"><Button href={APPLY_HREF} variant={variant}>{APPLY_LABEL}</Button><p className="lp-note">{APPLY_NOTE}</p></div>;
+function Apply({variant="primary",label=APPLY_LABEL,note=APPLY_NOTE}:{variant?:string;label?:string;note?:string}){
+ return <div className="lp-apply"><Button href={APPLY_HREF} variant={variant}>{label}</Button><p className="lp-note">{note}</p></div>;
 }
 
 const offers=[
@@ -17,6 +17,21 @@ const offers=[
  {name:"The Experiences",status:"First experiences coming soon",text:"Private celebrations, creative workshops and memorable social events."},
  {name:"The Originals",status:"Coming soon",text:"Real stories from the people shaping business, culture and community."},
  {name:"The Lifestyle",status:"Coming soon",text:"Limited-edition collections and creative collaborations inspired by our community."}
+];
+
+// Brand content cards. To use a photo, add image:"/images/<file>.webp" and alt text to a card;
+// until then it shows a brand-colour frame. Use real Sunday Dinner photography only.
+const content:{name:string;text:string;tone:string;image?:string;alt?:string}[]=[
+ {name:"Professional Headshots",tone:"forest",text:"Elevated photography for LinkedIn, websites and personal branding."},
+ {name:"30-Second Reels",tone:"burgundy",text:"Short-form videos showcasing your expertise, business and story."},
+ {name:"Lifestyle Photography",tone:"sand",text:"Authentic, elevated content for your personal and professional brand."},
+ {name:"Founder & Professional Spotlights",tone:"ink",text:"Opportunities to share your story and showcase your work across Sunday Dinner's media channels."}
+];
+
+const pillars=[
+ ["Connect","Build meaningful relationships with entrepreneurs and corporate professionals."],
+ ["Collaborate","Exchange ideas, share expertise and discover new opportunities."],
+ ["Create","Build your personal brand through professional content and increased visibility."]
 ];
 
 const faqs:[string,string][]=[
@@ -57,6 +72,7 @@ export default function Home(){return <>
   <p className="lp-lead">You&apos;ve built a career. You&apos;re chasing goals. You&apos;re creating a life you&apos;re proud of.</p>
   <p>But when was the last time you met someone new, had a conversation worth remembering or experienced something different?</p>
   <p>Sunday Dinner creates space for those moments.</p>
+  <dl className="lp-pillars">{pillars.map(([t,d])=><div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
   <p>No forced networking. No elevator pitches.</p>
   <p className="lp-kicker">Just good company.</p>
  </div>
@@ -72,6 +88,28 @@ export default function Home(){return <>
    <p className="lp-status">{o.status}</p>
    <p>{o.text}</p>
   </article>)}</div>
+ </div>
+</section>
+
+{/* 3b — Brand content (an added benefit of select experiences) */}
+<section className="section lp-content" aria-labelledby="content-title">
+ <div className="shell">
+  <div className="lp-content-intro">
+   <p className="eyebrow">The Sunday Dinner Experience</p>
+   <h2 id="content-title">Build Your Network. Build Your Brand.</h2>
+   <p>The right room should do more than introduce you to the right people. Select Sunday Dinner experiences include professional photography and video content designed to help you build your personal brand, showcase your expertise and increase your visibility.</p>
+   <p className="lp-status">Coming with our first experiences</p>
+  </div>
+  <ul className="lp-content-grid">{content.map((c,i)=><li key={c.name}>
+   <div className={"lp-content-frame lp-tone-"+c.tone}>{c.image?<img src={c.image} alt={c.alt??""} loading="lazy"/>:<span aria-hidden>{String(i+1).padStart(2,"0")}</span>}</div>
+   <h3>{c.name}</h3>
+   <p>{c.text}</p>
+  </li>)}</ul>
+  <p className="lp-content-note">Content offerings vary by experience.</p>
+  <div className="lp-content-close">
+   <p className="lp-kicker">Meaningful connections. Valuable conversations. Content worth sharing.</p>
+   <Apply label="Apply for Access" note="Application and approval required."/>
+  </div>
  </div>
 </section>
 
