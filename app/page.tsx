@@ -4,7 +4,7 @@ import {APPLY_HREF,APPLY_LABEL,APPLY_NOTE} from "@/lib/site";
 
 export const metadata:Metadata={
  title:{absolute:"Sunday Dinner — A Private Community for Entrepreneurs & Corporate Professionals"},
- description:"Sunday Dinner is a private lifestyle community and media brand for entrepreneurs and corporate professionals. Curated experiences, original stories and exceptional company. Membership is by application and approval.",
+ description:"Good Company Changes Everything. A private social community for entrepreneurs and corporate professionals who want more out of life, not just work.",
  alternates:{canonical:"/"}
 };
 
