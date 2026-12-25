@@ -1,6 +1,11 @@
 {
   "name": "sunday-dinner-media",
   "compatibility_date": "2026-12-17",
-  "assets": { "directory": "./out", "html_handling": "force-trailing-slash", "not_found_handling": "404-page" },
-  "workers_dev": true
+  "main": "./worker/index.ts",
+  "assets": { "directory": "./out", "binding": "ASSETS", "html_handling": "force-trailing-slash", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] },
+  "workers_dev": true,
+  // Partnership inquiries are emailed, not stored. The destination must be a verified Email Routing address.
+  "send_email": [{ "name": "INQUIRY_EMAIL", "destination_address": "sundaydinnerstudio@icloud.com" }],
+  "ratelimits": [{ "name": "INQUIRY_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
+  "vars": { "INQUIRY_FROM": "partnerships@sundaydinnerworldwide.com", "INQUIRY_TO": "sundaydinnerstudio@icloud.com" }
 }

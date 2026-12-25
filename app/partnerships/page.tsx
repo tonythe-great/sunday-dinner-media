@@ -1,5 +1,5 @@
 import {Suspense} from "react";
-import InquiryForm from "@/components/InquiryForm";
+import PartnershipForm from "@/components/PartnershipForm";
 import {Button,PartnershipTypes} from "@/components/Sections";
 import {clickEvent} from "@/lib/analytics";
 import {pageJsonLd,pageMetadata} from "@/lib/seo";
@@ -62,6 +62,6 @@ export default function Partnerships(){return <>
   <h2 id="inquiry-title">Let’s Explore a Partnership.</h2>
   <p>Tell us about your brand and what you’re looking to accomplish.</p>
  </div>
- <Suspense fallback={<p>Loading form…</p>}><InquiryForm kind="partner" recipient={process.env.NEXT_PUBLIC_INQUIRY_EMAIL||""}/></Suspense>
+ <Suspense fallback={<p>Loading form…</p>}><PartnershipForm recipient={process.env.NEXT_PUBLIC_INQUIRY_EMAIL||""}/></Suspense>
 </section>
 </>}

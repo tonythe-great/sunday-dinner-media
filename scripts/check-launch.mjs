@@ -8,4 +8,6 @@ if(!valid||!canonical||process.env.SITE_PUBLIC!=="true"){
  console.error("Launch blocked: configure the confirmed real inquiry email, HTTPS canonical origin (no trailing slash), and SITE_PUBLIC=true.");
  process.exit(1)
 }
+const ga=process.env.NEXT_PUBLIC_GA_ID||"";
+if(ga&&!/^G-[A-Z0-9]{6,}$/.test(ga)){console.error("Launch blocked: NEXT_PUBLIC_GA_ID must look like G-XXXXXXXXXX.");process.exit(1)}
 console.log("Launch configuration validated.");

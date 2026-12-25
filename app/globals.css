@@ -312,3 +312,15 @@ figcaption{font-size:.75rem;letter-spacing:.04em;color:var(--muted);margin-top:1
  .footer-simple nav a{padding-block:4px}
  .photo.portrait{min-height:0}
 }
+/* Analytics question and its footer link */
+.consent-bar{position:fixed;inset:auto 0 0;z-index:20;background:var(--deep);color:var(--cream);border-top:1px solid var(--gold);padding:14px 0;font-size:.9rem}
+.consent-bar .shell{display:flex;align-items:center;justify-content:space-between;gap:12px 24px}
+.consent-bar a{text-decoration:underline}
+.consent-bar .shell>div{display:flex;gap:10px;flex:none}
+.consent-bar .btn{min-height:44px;padding:8px 20px}
+html:has(.consent-bar){scroll-padding-bottom:140px}
+body:has(.consent-bar){padding-bottom:80px}
+.footer-simple nav button{background:none;border:0;padding:0;color:inherit;font-size:inherit;cursor:pointer}
+.footer-simple nav button:hover{text-decoration:underline}
+@media(max-width:760px){.consent-bar{padding:10px 0;font-size:.82rem}.consent-bar p{line-height:1.45}.consent-bar .shell{gap:12px}.consent-bar .shell>div{gap:8px}.consent-bar .btn{padding:8px 12px;font-size:.82rem}.footer-simple nav button{padding-block:4px}}
+@media(max-width:420px){.consent-bar .shell>div{flex-direction:column}.consent-bar .btn{min-height:40px}}
