@@ -3,7 +3,7 @@
 Next.js App Router, React and Tailwind CSS. The original Sunday Dinner Media brand design and concept photography are maintained. Pages are pre-rendered to static assets; there is no server-side API, Supabase connection, payment integration, account system or database. The historical database schema is kept in `supabase/schema.sql` for future work only.
 
 ## What is public
-Only the home page and the privacy page are reachable. The other pages (`/experience`, `/organizations`, `/sponsorships`, `/podcast`, `/about`, `/partner`) are still built but `public/_redirects` sends them to the home page. To bring one back, remove its two lines from `_redirects` and add it to `app/sitemap.ts`.
+The home page, `/studios`, `/partnerships` and the privacy page are reachable. The older pages (`/experience`, `/organizations`, `/sponsorships`, `/podcast`, `/about`, `/partner`) are still built but `public/_redirects` sends them to the home page. To bring one back, remove its two lines from `_redirects` and add it to `app/sitemap.ts`.
 
 ## Membership applications
 Every "Apply for Membership" button links to `APPLY_HREF` in `lib/site.ts`: the application form in Sunday Dinner OS at app.sundaydinnerworldwide.com/apply. `/join` redirects there as well. Applications are stored and reviewed in that app (separate repository); this website stores nothing.
@@ -15,7 +15,10 @@ npm ci
 cp .env.example .env.local
 npm run dev
 ```
-The hidden pages' guest and partnership forms prepare an email draft only; nothing is sent or stored by this website.
+The guest (hidden) and partnership forms prepare an email draft only; nothing is sent or stored by this website.
+
+## Analytics
+No analytics product is installed. `lib/analytics.ts` and `components/Analytics.tsx` report conversion events to `window.gtag` if a GA4 tag is ever added, and do nothing until then. Adding the tag needs a measurement ID, a consent decision and a privacy page update.
 
 ## Production
 Production public contact settings are tracked in `.env.production` (no secrets). Avoid overriding them with `.env.local` or deployment build variables unless intended. Run:

@@ -1,6 +1,8 @@
 import type {Metadata} from "next";
-import {Button,FAQ} from "@/components/Sections";
-import {APPLY_HREF,APPLY_LABEL,APPLY_NOTE} from "@/lib/site";
+import Link from "next/link";
+import {Button,FAQ,PartnershipTypes} from "@/components/Sections";
+import {clickEvent} from "@/lib/analytics";
+import {APPLY_HREF,APPLY_LABEL,APPLY_NOTE,PARTNERSHIPS_HREF,PARTNER_LABEL} from "@/lib/site";
 
 export const metadata:Metadata={
  title:{absolute:"Sunday Dinner — A Private Community for Entrepreneurs & Corporate Professionals"},
@@ -8,15 +10,16 @@ export const metadata:Metadata={
  alternates:{canonical:"/"}
 };
 
-function Apply({variant="primary",label=APPLY_LABEL,note=APPLY_NOTE}:{variant?:string;label?:string;note?:string}){
- return <div className="lp-apply"><Button href={APPLY_HREF} variant={variant}>{label}</Button><p className="lp-note">{note}</p></div>;
+function Apply({location,variant="primary",label=APPLY_LABEL,note=APPLY_NOTE}:{location:string;variant?:string;label?:string;note?:string}){
+ return <div className="lp-apply"><Button href={APPLY_HREF} variant={variant} {...clickEvent("membership_apply_click",location)}>{label}</Button><p className="lp-note">{note}</p></div>;
 }
 
+// The Table leads the section; the four brand divisions are numbered below it.
+const table={name:"The Table",status:"First dinners coming soon",text:"Intimate dinners, interesting people and conversations that go beyond small talk."};
 const offers=[
- {name:"The Table",status:"First dinners coming soon",text:"Intimate dinners, interesting people and conversations that go beyond small talk."},
- {name:"The Experiences",status:"First experiences coming soon",text:"Private celebrations, creative workshops and memorable social events."},
+ {id:"experiences",name:"The Experiences",status:"First experiences coming soon",text:"Private celebrations, creative workshops and memorable social events."},
  {name:"The Originals",status:"Coming soon",text:"Real stories from the people shaping business, culture and community."},
- {name:"The Lifestyle",status:"Coming soon",text:"Limited-edition collections and creative collaborations inspired by our community."}
+ {id:"lifestyle",name:"The Lifestyle",status:"Coming soon",text:"Limited-edition collections and creative collaborations inspired by our community."}
 ];
 
 // Brand content cards. The images are crops of the site's concept photography (labelled under the
@@ -59,7 +62,7 @@ export default function Home(){return <>
   <p className="eyebrow">Good food. Real conversations. Meaningful connections.</p>
   <h1>Good Company Changes Everything.</h1>
   <p>A private social community for entrepreneurs and corporate professionals who want more out of life, not just work.</p>
-  <div className="lp-apply lp-apply-hero"><Button href={APPLY_HREF} variant="cream">{APPLY_LABEL}</Button><p className="lp-note">{APPLY_NOTE}</p></div>
+  <div className="lp-apply lp-apply-hero"><Button href={APPLY_HREF} variant="cream" {...clickEvent("membership_apply_click","hero")}>{APPLY_LABEL}</Button><p className="lp-note">{APPLY_NOTE}</p></div>
   <p className="lp-tagline">Different Cities. Same Table.</p>
  </div></div>
  <div className="hero-caption shell">Concept photography</div>
@@ -83,12 +86,20 @@ export default function Home(){return <>
 <section className="section lp-offer-wrap" aria-labelledby="offer-title">
  <div className="shell">
   <h2 id="offer-title" className="lp-center-title">Something Worth Showing Up For.</h2>
-  <div className="lp-offers">{offers.map((o,i)=><article key={o.name}>
-   <span className="lp-num" aria-hidden>{["I","II","III","IV"][i]}</span>
+  <article className="lp-offer-lead"><h3>{table.name}</h3><div><p className="lp-status">{table.status}</p><p>{table.text}</p></div></article>
+  <div className="lp-offers">{offers.map((o,i)=><article key={o.name} id={o.id}>
+   <span className="lp-num" aria-hidden>{["I","II","III"][i]}</span>
    <h3>{o.name}</h3>
    <p className="lp-status">{o.status}</p>
    <p>{o.text}</p>
-  </article>)}</div>
+  </article>)}
+  <article>
+   <span className="lp-num" aria-hidden>IV</span>
+   <h3>Studios</h3>
+   <p>Every great story deserves to be told well.</p>
+   <p>Our creative production division helps businesses, founders and brands bring their stories to life through professional media, original content and visual storytelling.</p>
+   <Link className="text-link" href="/studios" {...clickEvent("division_click","home_divisions","Studios")}>Explore Studios</Link>
+  </article></div>
  </div>
 </section>
 
@@ -109,7 +120,7 @@ export default function Home(){return <>
   <p className="lp-content-note">Concept photography. Content offerings vary by experience.</p>
   <div className="lp-content-close">
    <p className="lp-kicker">Meaningful connections. Valuable conversations. Content worth sharing.</p>
-   <Apply label="Apply for Access" note="Application and approval required."/>
+   <Apply location="brand_content" label="Apply for Access" note="Application and approval required."/>
   </div>
  </div>
 </section>
@@ -127,7 +138,7 @@ export default function Home(){return <>
    <li>The creative turning an idea into a business.</li>
   </ul>
   <p className="lp-same">You just have to value good company.</p>
-  <Apply variant="cream"/>
+  <Apply location="who_we_are_for" variant="cream"/>
  </div>
 </section>
 
@@ -143,7 +154,7 @@ export default function Home(){return <>
   </div>
   <p>Your answers help us thoughtfully curate experiences and bring together people who can add value to each other&apos;s lives.</p>
   <p className="lp-kicker">Every Seat Has a Purpose.</p>
-  <Apply/>
+  <Apply location="membership"/>
  </div>
  <div className="photo portrait"><img src="/images/people-photo.webp" alt="Concept photograph of guests laughing together around a candlelit dinner table" width="508" height="1024" loading="lazy"/></div>
 </section>
@@ -153,12 +164,12 @@ export default function Home(){return <>
  <div className="shell">
   <h2 id="steps-title" className="lp-center-title">Your Seat Starts Here.</h2>
   <ol className="lp-steps">{steps.map(([n,h,t])=><li key={n}><span className="lp-step-num" aria-hidden>{n}</span><h3>{h}</h3><p>{t}</p></li>)}</ol>
-  <div className="lp-center"><Apply/></div>
+  <div className="lp-center"><Apply location="how_it_works"/></div>
  </div>
 </section>
 
 {/* 7 — Originals */}
-<section className="section shell split lp-split" aria-labelledby="originals-title">
+<section id="originals" className="section shell split lp-split" aria-labelledby="originals-title">
  <div className="photo portrait"><img src="/images/podcast-photo.webp" alt="Concept photograph of two leather armchairs and microphones in a warmly lit study" width="508" height="1024" loading="lazy"/></div>
  <div className="split-copy lp-prose">
   <p className="eyebrow">Sunday Dinner Originals · Coming soon</p>
@@ -170,11 +181,16 @@ export default function Home(){return <>
 
 {/* 8 — Partnerships */}
 <section className="section lp-partners" aria-labelledby="partners-title">
- <div className="shell lp-narrow">
+ <div className="shell">
   <p className="eyebrow">Partnerships</p>
   <h2 id="partners-title">Become Part of the Culture.</h2>
+  <p>Connect your brand with a community of ambitious entrepreneurs, corporate professionals and business leaders.</p>
+  <p>Sunday Dinner creates opportunities for brands to build meaningful relationships through curated experiences, original media and creative collaborations.</p>
+  <PartnershipTypes/>
+  <div className="lp-partners-close"><div>
   <p>We partner with brands, organizations, and personalities to create experiences and tell stories that connect with entrepreneurs and corporate professionals.</p>
   <p>Through branded experiences, original content, and creative collaborations, we help our partners build meaningful relationships with an ambitious audience.</p>
+  </div><div className="lp-apply"><Button href={PARTNERSHIPS_HREF} {...clickEvent("brand_partner_click","home_partnerships")}>{PARTNER_LABEL}</Button><p className="lp-note">Let’s create something worth talking about.</p></div></div>
  </div>
 </section>
 
@@ -193,7 +209,7 @@ export default function Home(){return <>
    <p>We&apos;re building our founding community in Columbia, South Carolina, bringing together entrepreneurs and corporate professionals who believe good company changes everything.</p>
    <p>Be part of the beginning.</p>
   </div>
-  <div className="lp-center"><Apply variant="cream"/></div>
+  <div className="lp-center"><Apply location="final_cta" variant="cream"/></div>
   <p className="signoff">See You Sunday.</p>
  </div>
 </section>
